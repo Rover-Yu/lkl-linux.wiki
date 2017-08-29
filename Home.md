@@ -34,7 +34,7 @@ This hasn't special magic here, just use 'tools/lkl/bin/lkl-hijack.sh' to play i
 
 # Fast try
 
-In my experiences, the simplest way to run LKL may be use network namespace in Linux, below are my helper scripts.
+In my experiences, the simplest way to run LKL may be using network namespace in Linux, below are my helper scripts.
 
 ## Setup two network namespaces
 
