@@ -20,6 +20,7 @@ Status
 
 # Build LKL/SMP prototype
 
+    # Checkout branch smp first in current working directory
     $ make -C tools/lkl hijack
 
 It is same as standard LKL building process, but you need to execute below commands before using hijack shared library:
