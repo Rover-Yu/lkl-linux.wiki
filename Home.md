@@ -37,9 +37,9 @@ It is same as standard LKL building process, but you need to execute below comma
 	tools/lkl/vmlinux-lkl.o tools/lkl/vmlinux-lkl-X.o
     ld -T arch/lkl/kernel/lkl.lds -shared -z combreloc --build-id -o tools/lkl/libvmlinux.so tools/lkl/vmlinux-lkl-X.o
 
-# Hijack
+# Hijack library
 
-This hasn't special magic here, just use 'tools/lkl/bin/lkl-hijack.sh' to play it. Please note that this script also is hacked by SMP prototype project.
+It hasn't special magic here, we can just use 'tools/lkl/bin/lkl-hijack.sh' to play it. however, please note that this script also is hacked by SMP prototype project.
 
 # Fast try
 
