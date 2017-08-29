@@ -1,7 +1,9 @@
 Welcome to the lkl-linux SMP prototype wiki!
 
+Status
 * This is a try of enable SMP support in LKL
 * This is at early stage very much, early stage = buggy and similar performance with UP ;)
+* So far, I only did some basic tests for networking stack with shared library build.
 
 # Supported platform and features
 
