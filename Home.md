@@ -74,6 +74,10 @@ In my experiences, the simplest way to run LKL may be use network namespace in L
     ip netns exec veth0 \
     ./tools/lkl/bin/lkl-hijack.sh ~/network/inst/bin/iperf3 -s
 
+Note:
+1. Please replace ~/network/inst/bin/iperf3 with path name of your iperf binary.
+2. Use sudo command to lauch above script.
+
 ## Start up iperf client
 
     LKL_HIJACK_DEBUG=1023 \
@@ -88,3 +92,7 @@ In my experiences, the simplest way to run LKL may be use network namespace in L
     LKL_HIJACK_SYSCTL="net.ipv4.tcp_mem=115494       153993  230988;net.ipv4.tcp_rmem=4096        87380   6291456;net.ipv4.tcp_wmem=4096        16384   4194304" \
     ip netns exec veth1 \
     ./tools/lkl/bin/lkl-hijack.sh ~/network/inst/bin/iperf3 -c 10.0.0.1 $*
+
+Note:
+1. Please replace ~/network/inst/bin/iperf3 with path name of your iperf binary.
+2. Use sudo command to lauch above script.
