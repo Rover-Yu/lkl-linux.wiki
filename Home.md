@@ -24,3 +24,67 @@ It is same as standard LKL building process, but you need to execute below comma
 	-Glkl_put_irq -Glkl_is_running -Gjiffies_64 \
 	tools/lkl/vmlinux-lkl.o tools/lkl/vmlinux-lkl-X.o
     ld -T arch/lkl/kernel/lkl.lds -shared -z combreloc --build-id -o tools/lkl/libvmlinux.so tools/lkl/vmlinux-lkl-X.o
+
+# Hijack
+
+This hasn't special magic here, just use 'tools/lkl/bin/lkl-hijack.sh' to play it. Please note that this script also is hacked by SMP prototype project.
+
+# Fast try
+
+In my experiences, the simplest way to run LKL may be use network namespace in Linux, below are my helper scripts.
+
+## Setup two network namespaces
+
+    #! /bin/sh
+    ip netns del veth0
+    ip netns del veth1
+
+    modprobe veth
+
+    ip link add veth0 type veth peer name veth1
+    ip netns add veth0
+    ip netns add veth1
+    ip link set dev veth0 netns veth0
+    ip link set dev veth1 netns veth1
+    ip netns exec veth0 ifconfig veth0 10.0.0.1 hw ether 4:4:4:4:4:4 mtu 60000
+    ip netns exec veth1 ifconfig veth1 10.0.0.2 hw ether 2:2:2:2:2:2 mtu 60000
+    ip netns exec veth0 ifconfig lo down
+    ip netns exec veth1 ifconfig lo down
+
+    ip netns exec veth0 tc qdisc  add dev veth0 handle ffff: ingress
+    ip netns exec veth0 tc filter add dev veth0 parent ffff: u32 match u32 0 0 action drop
+
+    ip netns exec veth1 tc qdisc  add dev veth1 handle ffff: ingress
+    ip netns exec veth1 tc filter add dev veth1 parent ffff: u32 match u32 0 0 action drop
+
+## Start up iperf server
+
+    LKL_HIJACK_DEBUG=1023 \
+    LKL_HIJACK_DEBUG=1 \
+    LKL_HIJACK_SINGLE_CPU=1 \
+    LKL_HIJACK_NET_MTU=1500 \
+    LKL_HIJACK_NET_MAC=4:4:4:4:4:4 \
+    LKL_HIJACK_NET_NETMASK_LEN=8 \
+    LKL_HIJACK_NET_IP=10.0.0.1 \
+    LKL_HIJACK_NET_IFTYPE=raw \
+    LKL_HIJACK_NET_IFPARAMS=veth0  \
+    LKL_HIJACK_BOOT_CMDLINE="debug verbose initcall_debug=yes mem=4G" \
+    LKL_HIJACK_BOOT_CMDLINE="debug verbose initcall_debug=no mem=1G" \
+    LKL_HIJACK_SYSCTL="net.ipv4.tcp_mem=115494       153993  230988;net.ipv4.tcp_rmem=4096        87380   6291456;net.ipv4.tcp_wmem=4096        16384   4194304" \
+    ip netns exec veth0 \
+    ./tools/lkl/bin/lkl-hijack.sh ~/network/inst/bin/iperf3 -s
+
+## Start up iperf client
+
+    LKL_HIJACK_DEBUG=1023 \
+    LKL_HIJACK_DEBUG=1 \
+    LKL_HIJACK_NET_MTU=1500 \
+    LKL_HIJACK_NET_MAC=2:2:2:2:2:2 \
+    LKL_HIJACK_NET_NETMASK_LEN=8 \
+    LKL_HIJACK_NET_IP=10.0.0.2 \
+    LKL_HIJACK_NET_IFTYPE=raw \
+    LKL_HIJACK_NET_IFPARAMS=veth1 \
+    LKL_HIJACK_BOOT_CMDLINE="verbose initcall_debug=yes mem=4G panic_on_warn" \
+    LKL_HIJACK_SYSCTL="net.ipv4.tcp_mem=115494       153993  230988;net.ipv4.tcp_rmem=4096        87380   6291456;net.ipv4.tcp_wmem=4096        16384   4194304" \
+    ip netns exec veth1 \
+    ./tools/lkl/bin/lkl-hijack.sh ~/network/inst/bin/iperf3 -c 10.0.0.1 $*
