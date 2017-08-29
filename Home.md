@@ -76,7 +76,7 @@ In my experiences, the simplest way to run LKL may be use network namespace in L
 
 Note:
 1. Please replace ~/network/inst/bin/iperf3 with path name of your iperf binary.
-2. Use sudo command to lauch above script.
+2. Use sudo command to execute above script.
 
 ## Start up iperf client
 
@@ -95,4 +95,4 @@ Note:
 
 Note:
 1. Please replace ~/network/inst/bin/iperf3 with path name of your iperf binary.
-2. Use sudo command to lauch above script.
+2. Use sudo command to execute above script.
