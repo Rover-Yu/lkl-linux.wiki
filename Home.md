@@ -12,6 +12,8 @@ What is this
 Status
 * at early stage = buggy and similar performance with UP ;)
 * So far, I only did some basic tests for networking stack with shared library build.
+* See more at https://github.com/lkl/linux/issues/370
+
 
 # Supported platform and features
 
