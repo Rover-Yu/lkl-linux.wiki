@@ -112,19 +112,3 @@ Note:
 2. Use sudo command to execute above script.
 
 # Known bugs
-
-1. 2017-8-30 , A race condition of lkl_start_kernel() and idle_host_task_loop(), the error log like below
-
-```sh
-CPU0/__lkl_cpu_put: unbalanced put count=0 owner=0 current=0x7fd2e3878600/43/idle_host_task0/h-tid=7fd2eafea700 self=7fd1527fc700
-iperf3: lib/posix-host.c:302: panic: Assertion `0' failed.
-```
-
-or
-
-```sh
-CPU0/__lkl_cpu_put: unbalanced put count=0 owner=7f7a570cc700 current=0x7f7a4f878600/43/idle_host_task0/h-tid=7f7a570cc700 self=7f78be7fc700
-iperf3: lib/posix-host.c:302: panic: Assertion `0' failed.
-```
-
-Fixing
