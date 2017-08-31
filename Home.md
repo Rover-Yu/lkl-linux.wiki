@@ -50,8 +50,8 @@ In my experiences, the simplest way to run LKL may be using network namespace in
 ## Setup two network namespaces
 
     #! /bin/sh
-    ip netns del veth0
-    ip netns del veth1
+    ip netns del veth0 2>/dev/null
+    ip netns del veth1 2>/dev/null
 
     modprobe veth
 
