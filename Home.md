@@ -5,7 +5,7 @@ Welcome to the lkl-linux SMP prototype wiki!
 What is this
 * Try to add SMP support in LKL.
 * x86_64 and ARM64 are supported.
-* A simple hack for LKL/UP ARM64 support.
+* A simple hack for ARM64 build support.
 * A simple netmap networking backend driver.
 * A networking framework improvement of adding batch operations ability.
 
