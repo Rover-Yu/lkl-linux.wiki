@@ -4,7 +4,7 @@ Welcome to the lkl-linux SMP prototype wiki!
 
 What is this
 * Try to add SMP support in LKL.
-* x86_64 is first target, ARM64 is planned too.
+* x86_64 and ARM64 are supported.
 * A simple hack for LKL/UP ARM64 support.
 * A simple netmap networking backend driver.
 * A networking framework improvement of adding batch operations ability.
@@ -14,17 +14,18 @@ Status
 * So far, I only did some basic tests for networking stack with shared library build.
 * See also at https://github.com/lkl/linux/issues/370
 
-
 # Supported platform and features
 
-1. x86_64 is only supported platform so far, ARM64 is planned.
+1. x86_64 and ARM64 are supported.
 2. I disabled file systems and NLS_* components for a while too.
 
 # Build LKL/SMP prototype
 
+```sh
     # Checkout branch smp first in current working directory
+    # This will build a SMP enabled binary for x86_64, default.
     $ make -C tools/lkl hijack
-
+```
 It is same as standard LKL building process, but you need to execute below commands before using hijack shared library:
 
 ```sh
