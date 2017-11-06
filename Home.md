@@ -26,6 +26,14 @@ Status
     # This will build a SMP enabled binary for x86_64, default.
     $ make -C tools/lkl hijack
 ```
+
+If you want to build netmap virtio backend, you need to execute below build steps
+
+```sh
+ln -s ${YOUR_NETMAP_SRCTREE} tools/lkl/netmap
+make -C tools/lkl netmap=yes hijack
+```
+
 It is same as standard LKL building process, but you need to execute below commands before using hijack shared library:
 
 * For LKL 4.11
@@ -54,8 +62,6 @@ ld -T arch/lkl/kernel/lkl.lds -shared -z combreloc --build-id -o tools/lkl/libvm
 
 ```sh
 #! /bin/bash -x
-
-LKL_ARCH_OBJS=`find arch/lkl/ -name built-in.o | xargs`
 
 ld -r -o tools/lkl/vmlinux-lkl.o \
 	--whole-archive built-in.o --no-whole-archive \
