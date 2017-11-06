@@ -28,6 +28,8 @@ Status
 ```
 It is same as standard LKL building process, but you need to execute below commands before using hijack shared library:
 
+* For LKL 4.11
+
 ```sh
 #! /bin/bash -x
 
@@ -48,6 +50,25 @@ objcopy -R .eh_frame -R .syscall_defs \
 ld -T arch/lkl/kernel/lkl.lds -shared -z combreloc --build-id -o tools/lkl/libvmlinux.so tools/lkl/vmlinux-lkl-X.o
 ```
 
+* For LKL 4.13
+
+```sh
+#! /bin/bash -x
+
+LKL_ARCH_OBJS=`find arch/lkl/ -name built-in.o | xargs`
+
+ld -r -o tools/lkl/vmlinux-lkl.o \
+	--whole-archive built-in.o --no-whole-archive \
+	--start-group lib/lib.a --end-group \
+	.tmp_kallsyms2.o
+
+objcopy -R .eh_frame -R .syscall_defs \
+	-Glkl_start_kernel -Glkl_sys_halt -Glkl_syscall -Glkl_trigger_irq -Glkl_get_free_irq\
+	-Glkl_put_irq -Glkl_is_running -Gjiffies_64 \
+	tools/lkl/vmlinux-lkl.o tools/lkl/vmlinux-lkl-X.o
+
+ld -T arch/lkl/kernel/lkl.lds -shared -z combreloc --build-id -o tools/lkl/libvmlinux.so tools/lkl/vmlinux-lkl-X.o
+```
 # Hijack library
 
 It hasn't special magic here, we can just use 'tools/lkl/bin/lkl-hijack.sh' to play it. however, please note that this script also is hacked by SMP prototype project.
