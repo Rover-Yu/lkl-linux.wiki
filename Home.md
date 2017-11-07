@@ -148,3 +148,6 @@ Note:
 2. Use sudo command to execute above script.
 
 # Known bugs
+
+# Changes
+* 4.13 porting: remove changeset of adding AArch64 support, since LKL can support them itself.
